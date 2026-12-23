@@ -60,3 +60,14 @@ func TestMain(m *testing.M) {
 	// After
 	fmt.Println("After Unit Test")
 }
+
+func TestSubTest(t *testing.T) {
+	t.Run("Anggyar", func(t *testing.T) {
+		result := HelloWorld("Anggyar")
+		require.Equal(t, "Hello Anggyar", result, "Result must be 'Hello Anggyar'")
+	})
+	t.Run("Muhammad", func(t *testing.T) {
+		result := HelloWorld("Muhammad")
+		require.Equal(t, "Hello Muhammad", result, "Result must be 'Hello Muhammad'")
+	})
+}
