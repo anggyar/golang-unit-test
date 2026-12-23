@@ -71,3 +71,34 @@ func TestSubTest(t *testing.T) {
 		require.Equal(t, "Hello Muhammad", result, "Result must be 'Hello Muhammad'")
 	})
 }
+
+func TestTableHelloWorld(t *testing.T) {
+	tests := []struct {
+		name     string
+		request  string
+		expected string
+	}{
+		{
+			name:     "Anggyar",
+			request:  "Anggyar",
+			expected: "Hello Anggyar",
+		},
+		{
+			name:     "Muhammad",
+			request:  "Muhammad",
+			expected: "Hello Muhammad",
+		},
+		{
+			name:     "Udin",
+			request:  "Udin",
+			expected: "Hello Udin",
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			result := HelloWorld(test.request)
+			require.Equal(t, test.expected, result)
+		})
+	}
+}
