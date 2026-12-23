@@ -50,3 +50,13 @@ func TestSkip(t *testing.T) {
 	require.Equal(t, "Hello Anggyar", result, "Result must be 'Hello Anggyar'")
 
 }
+
+func TestMain(m *testing.M) {
+	// Before
+	fmt.Println("Before Unit Test")
+
+	m.Run()
+
+	// After
+	fmt.Println("After Unit Test")
+}
