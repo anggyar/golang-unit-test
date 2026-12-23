@@ -2,7 +2,11 @@ package helper
 
 import (
 	"fmt"
+	"runtime"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestHelloWorld(t *testing.T) {
@@ -23,4 +27,26 @@ func TestHelloWorldDuplicate(t *testing.T) {
 	}
 
 	fmt.Println("TestHelloWorldDuplicate done")
+}
+
+func TestHelloWorldAssert(t *testing.T) {
+	result := HelloWorld("Anggyar")
+	assert.Equal(t, "Hello Anggyar", result, "Result must be 'Hello Anggyar'")
+	fmt.Println("TestHelloWorldAssert done")
+}
+
+func TestHelloWorldRequire(t *testing.T) {
+	result := HelloWorld("Anggyar")
+	require.Equal(t, "Hello Anggyar", result, "Result must be 'Hello Anggyar'")
+	fmt.Println("TestHelloWorldRequire done")
+}
+
+func TestSkip(t *testing.T) {
+	if runtime.GOOS == "darwin" {
+		t.Skip("Can't run test in Mac OS")
+	}
+
+	result := HelloWorld("Anggyar")
+	require.Equal(t, "Hello Anggyar", result, "Result must be 'Hello Anggyar'")
+
 }
