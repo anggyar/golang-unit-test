@@ -102,3 +102,56 @@ func TestTableHelloWorld(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkHelloWorld(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		HelloWorld("Anggyar")
+	}
+}
+
+func BenchmarkHelloWorldPrayoga(b *testing.B) {
+	for b.Loop() {
+		HelloWorld("Prayoga")
+	}
+}
+
+func BenchmarkSub(b *testing.B) {
+	b.Run("Anggyar", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			HelloWorld("Anggyar")
+		}
+	})
+	b.Run("Prayoga", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			HelloWorld("Prayoga")
+		}
+	})
+}
+
+func BenchmarkTable(b *testing.B) {
+	benchmark := []struct {
+		name    string
+		request string
+	}{
+		{
+			name:    "Anggyar",
+			request: "Anggyar",
+		},
+		{
+			name:    "Prayoga",
+			request: "Prayoga",
+		},
+		{
+			name:    "Muhammad",
+			request: "Muhammad",
+		},
+	}
+
+	for _, bench := range benchmark {
+		b.Run(bench.name, func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				HelloWorld(bench.request)
+			}
+		})
+	}
+}
